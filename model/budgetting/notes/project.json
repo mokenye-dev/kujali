@@ -1,0 +1,20 @@
+{
+  "name": "notes",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "model/budgetting/notes/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/model/budgetting/notes",
+        "tsConfig": "model/budgetting/notes/tsconfig.lib.json",
+        "packageJson": "model/budgetting/notes/package.json",
+        "main": "model/budgetting/notes/src/index.ts",
+        "assets": ["model/budgetting/notes/*.md"]
+      }
+    }
+  }
+}
