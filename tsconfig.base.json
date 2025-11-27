@@ -325,7 +325,8 @@
       "@ngfi/functions": ["libs/util/ngfi/functions/src/index.ts"],
       "@ngfi/infinite-scroll": ["libs/util/ngfi/infinite-scroll/src/index.ts"],
       "@ngfi/multi-lang": ["libs/util/ngfi/multi-lang/src/index.ts"],
-      "@ngfi/state": ["libs/util/ngfi/state/src/index.ts"]
+      "@ngfi/state": ["libs/util/ngfi/state/src/index.ts"],
+      "notes": ["model/budgetting/notes/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
