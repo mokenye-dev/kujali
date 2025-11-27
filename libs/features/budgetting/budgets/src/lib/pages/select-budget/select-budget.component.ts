@@ -1,4 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild ,inject} from '@angular/core';
+import { toSignal, computed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 
 import { cloneDeep as ___cloneDeep, flatMap as __flatMap } from 'lodash';
@@ -11,6 +12,7 @@ import { Budget, BudgetRecord, BudgetStatus, OrgBudgetsOverview } from '@app/mod
 import { BudgetsStore, OrgBudgetsStore } from '@app/state/finance/budgetting/budgets';
 
 import { CreateBudgetModalComponent } from '../../components/create-budget-modal/create-budget-modal.component';
+import * as _ from 'lodash';
 
 
 @Component({
@@ -20,36 +22,28 @@ import { CreateBudgetModalComponent } from '../../components/create-budget-modal
               '../../components/budget-view-styles.scss'],
 })
 /** List of all active budgets on the system. */
-export class SelectBudgetPageComponent implements OnInit
+export class SelectBudgetPageComponent 
 {
   /** Overview which contains all budgets of an organisation */
-  overview$!: Observable<OrgBudgetsOverview>;
-  sharedBudgets$: Observable<any[]>;
-
+  
   showFilter = false;
 
   // budgetsLoaded: boolean = false;
 
   allBudgets$: Observable<{overview: BudgetRecord[], budgets: any[]}>;
+  private _orgBudgets$$= inject(OrgBudgetsStore);
+ private _budgets$$= inject(BudgetsStore);
+    private _dialog= inject(MatDialog);
+      private _logger = inject(Logger);
+  allBudgetsSignal = this._budgets$$.get();
+   overview = this._orgBudgets$$.overview;
+  sharedBudgets = this._orgBudgets$$.sharedBudgets;
+  allBudgets = this._orgBudgets$$.allBudgets;
 
-  constructor(private _orgBudgets$$: OrgBudgetsStore,
-              private _budgets$$: BudgetsStore,
-              private _dialog: MatDialog,
-              private _logger: Logger) 
-  { }
+  totalBudgets = computed(() => this.allBudgets().length);
 
-  ngOnInit() {
-    this.overview$ = this._orgBudgets$$.get();
-    this.sharedBudgets$ = this._budgets$$.get();
 
-    this.allBudgets$ = combineLatest([this.overview$, this._budgets$$.get()])
-                      .pipe(map(([overview, budgets]) => {return {overview: __flatMap(overview), budgets: __flatMap(budgets)}}),
-                            map((overview) => {
-                              const trBudgets = overview.budgets.map((budget: any) => {budget['endYear'] = budget.startYear + budget.duration - 1; return budget;})
-                              // this.budgetsLoaded = true;
-                              return {overview: overview.overview, budgets: trBudgets}
-                            }));
-  }
+
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
